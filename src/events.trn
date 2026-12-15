@@ -149,7 +149,6 @@ private function normalize-event-payload document-value; payload ref native-even
             entries.append; 'level', (document-field; params, 'type')
             args = document-field; params, 'args'
             parts list of string = list;
-            separator = ' '
             index int = 0
             count = args.length;
             while index < count
@@ -167,7 +166,7 @@ private function normalize-event-payload document-value; payload ref native-even
                     else
                         parts.append; (document-field; argument.value, 'type').scalar
                 index = index + 1
-            entries.append; 'message', (make-document-string; (join-event-arguments; parts, separator))
+            entries.append; 'message', (make-document-string; (join-event-arguments; parts, ' '))
         case kind == 2
             entries.append; 'kind', (make-document-string; 'javascript-error')
             details = document-field; params, 'exceptionDetails'
