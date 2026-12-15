@@ -9,11 +9,9 @@ function test-invalid-executable-raises-chromium-error none throws throwable;
     directory = filesystem-create-temporary-directory; (filesystem-capability;)
     missing = (join-path; (directory.location;), (instance path; 'missing-browser')).text
     browser = instance browser-options; { executable = missing }
-    printing = instance pdf-options;
-    html = '<!doctype html><p>Browser failure</p>'
     caught bool = false
     try
-        render-pdf; html, browser, printing
+        render-pdf; '<!doctype html><p>Browser failure</p>', browser, (instance pdf-options;)
     catch chromium-error
         caught = true
     assert; caught

@@ -46,11 +46,9 @@ public function find-executable string|none;
     return detected
 
 public function render-pdf bytes throws chromium-error; html ref string, browser ref browser-options, printing ref pdf-options
-    viewport = instance viewport-options;
-    loading = instance load-options;
-    document = open-page; browser, viewport
+    document = open-page; browser, (instance viewport-options;)
     try
-        document.set-html; html, loading
+        document.set-html; html, (instance load-options;)
         return document.print-pdf; printing
     finally
         document.close;

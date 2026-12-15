@@ -23,8 +23,7 @@ function test-unexpected-target-close-is-a-typed-diagnostic-failure throws throw
         executable = arguments[0].text
         timeout-ms = 1000
     }
-    viewport = instance viewport-options;
-    target = open-page; browser, viewport
+    target = open-page; browser, (instance viewport-options;)
     # Close the native target without the public source cleanup: the Weak
     # listener token may still upgrade although the target no longer responds.
     tab = target.state.tab

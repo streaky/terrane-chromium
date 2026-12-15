@@ -561,8 +561,7 @@ private function page-screenshot bytes; target ref page, options ref screenshot-
         optimize-for-speed = none
     }
     response = target.send-screenshot; move request
-    encoded = ref response.data
-    decoded = decode-base64; encoded, false, true
+    decoded = decode-base64; response.data, false, true
     if decoded.failed
         throw chromium-error; 'could not decode screenshot: ' + decoded.message
     return move decoded.value
@@ -599,8 +598,7 @@ private function page-print bytes; target ref page, printing ref pdf-options
         generate-document-outline = none
     }
     response = target.send-print; move request
-    encoded = ref response.data
-    decoded = decode-base64; encoded, false, true
+    decoded = decode-base64; response.data, false, true
     if decoded.failed
         throw chromium-error; decoded.message
     return move decoded.value

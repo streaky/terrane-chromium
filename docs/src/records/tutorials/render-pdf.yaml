@@ -59,7 +59,7 @@ documentation:
           written = filesystem-write-atomic; (filesystem-capability;), (instance path; 'report.pdf'), move data
           if written.failed
               errors = stderr;
-              errors.write-all; ((written.message + '\n').encode; utf8)
+              errors.write-all; ((written.message + "\n").encode; utf8)
               exit; (make-exit-status; 1)
               return
           print; 'Wrote report.pdf'
